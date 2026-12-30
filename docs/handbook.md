@@ -1,11 +1,11 @@
 ---
 type: system
 title: Vault Handbook
-version: "2.14"
+version: "2.15"
 scope: personal
 status: active
 created: 2026-09-26
-updated: 2026-10-20
+updated: 2026-12-31
 aliases: [Handbook, 筆記手冊, 分類規則, Vault rules, Golden rule]
 ---
 
@@ -364,6 +364,7 @@ A **MOC** (Map of Content) is an index note that lists and orders every note on 
 | meeting | `## Notes`, `## Decisions`, `## Action items` (links to tasks) |
 | knowledge (concept) | free form, with a `## Summary` of 1–3 lines at the top |
 
+- **HTML notes (§10):** the required sections are the `<h2>` headings of the page, and the card doesn't repeat them. The card says in a line or two what the page covers, in the words you'd search for, because Obsidian's search doesn't read the page.
 - **Screenshots must be searchable.** Every image that carries information gets a short text description under it: what it shows, key terms, and the visible text.
 
 ### 8.2 Split and merge
@@ -435,6 +436,7 @@ Delete only:
 |---|---|
 | **Canvas** (`.canvas`) | Canvases can't hold properties. Each canvas belongs to a container, a MOC, or a knowledge topic, lives next to it, and is **embedded or linked from a note** that carries the properties. A canvas with no owning note gets one created (a hub or a knowledge note) with the same name; its workflow state (digest, graduation) lives on that note (§19.5). A new canvas in `00-Inbox/` is picked up like any other capture. |
 | **Excalidraw** (`.excalidraw.md`) | Treated like a canvas. It can hold properties; set `type` to match its owner's type and put it next to the owner. |
+| **HTML note** (a note whose body is an `.html` page) | HTML can't hold properties, because Obsidian reads them only from Markdown. Such a note is a **card** plus a **page**. The card is the note, of any type: it has the properties, tags, links and `## History`, and embeds the page. The page is the card's attachment (next row) and holds the body, including the sections its type requires (§8.1). It is one self-contained file (no external scripts, styles, fonts or images), reads in full without JavaScript, and works on a phone and in light and dark themes. Links to other notes go on the card: Obsidian doesn't see links inside HTML. |
 | **Attachments** (images, PDFs, docs) | Anything embedded in a note lives in `Attachments/`, flat. Rename to `<note title> - <n>.<ext>` when processed. |
 | **Project-internal files** (files referenced by code, e.g. example diagrams in a repo) | Stay inside the project's code tree (§11). They are not attachments. |
 | **Orphan attachment** (embedded by no note) | Flagged by lint; deleted only after your confirmation. |
@@ -817,6 +819,7 @@ When you hand a capture to the assistant directly (pasted into chat, or sent wit
 
 ## Version history
 
+- **2.15 (2026-12-31):** A note's body can be an HTML page. The card keeps the properties, tags and links; the page is its attachment and holds the required sections (§8.1, §10).
 - **2.14 (2026-10-20):** New folder `97-Transfer/` for files only passing between devices through Obsidian Sync: exempt from the invariants (§0.1), never processed by the assistant (§16.4), deleted once they've arrived (§8.4). Rule in §10; folder map §2.
 - **2.13 (2026-09-28):** The changelog is a Bases view over the applied changeset records (`90-Views/Changelog.base`) instead of a file the assistant appends to, so each change is recorded once (§15.9, §2, §3). The existing `99-System/Changelog.md` stays as the record of changes before 2.13; nothing is appended to it.
 - **2.12 (2026-09-28):** Pasted AI answers never get a `source` note, whatever their length; their notes keep `origin: ai-chat` and record corrections in `## History` (§12). `ai-chat` removed from the source `kind` values (§4.2), and §3.1 says what the notes of a source-less capture link to.
